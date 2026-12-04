@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Drive → SSD — a local Google Drive backup tool</title>
-<meta name="description" content="Drive → SSD is a small macOS app that copies your Google Drive files to a folder on your own disk. Read-only access, nothing leaves your machine.">
+<title>Drive → SSD — copy Google Drive and Dropbox files to your own disk</title>
+<meta name="description" content="Drive → SSD is a small macOS app that copies your Google Drive and Dropbox files, or anything shared with you by link, to a folder on your own disk. Read-only access, nothing leaves your machine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -151,13 +151,13 @@
     line-height:1.08;
     letter-spacing:-0.02em;
     margin:0 0 22px;
-    max-width:11.5ch;
+    max-width:13ch;
   }
 
   .hero p.lead{
     font-size:17px;
     color:var(--text-lo);
-    max-width:52ch;
+    max-width:54ch;
     margin:0 0 36px;
   }
 
@@ -189,6 +189,11 @@
     font-size:12px;
     color:var(--text-lo);
     flex-shrink:0;
+  }
+
+  .transfer .icons{
+    display:flex;
+    gap:8px;
   }
 
   .transfer .icon{
@@ -257,6 +262,26 @@
   .mockup-bar span{
     width:9px; height:9px; border-radius:50%;
     background:var(--line);
+  }
+
+  .mockup-tabs{
+    display:flex;
+    gap:4px;
+    padding:10px 14px 0;
+    border-bottom:1px solid var(--line);
+    font-size:12px;
+  }
+
+  .mockup-tabs .tab{
+    padding:8px 14px;
+    color:var(--text-faint);
+    border-bottom:2px solid transparent;
+    margin-bottom:-1px;
+  }
+
+  .mockup-tabs .tab.active{
+    color:var(--text-hi);
+    border-bottom-color:var(--steel);
   }
 
   .mockup-body{
@@ -379,8 +404,10 @@
   .card p{
     color:var(--text-lo);
     font-size:14px;
-    margin:0;
+    margin:0 0 10px;
   }
+
+  .card p:last-child{ margin-bottom:0; }
 
   .steps{
     display:flex;
@@ -469,6 +496,7 @@
   @media (max-width:640px){
     .mockup-body{ grid-template-columns:1fr; }
     .mockup-side{ border-right:none; border-bottom:1px solid var(--line); }
+    .mockup-tabs{ overflow-x:auto; }
     .grid{ grid-template-columns:1fr; }
     nav.links{ display:none; }
     .transfer{ flex-wrap:wrap; }
@@ -482,8 +510,9 @@
     <div class="brand wordmark">Drive <span class="arrow">→</span> SSD</div>
     <nav class="links">
       <a href="#how">How it works</a>
+      <a href="#sources">Sign in or paste a link</a>
       <a href="#privacy-note">Privacy</a>
-      <a href="https://github.com/KyleDelRegno/DirectToDrive/releases/tag/Beta" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/KyleDelRegno/DirectToDrive/releases" target="_blank" rel="noopener">GitHub</a>
     </nav>
     <a class="btn btn-ghost" href="https://github.com/KyleDelRegno/DirectToDrive" target="_blank" rel="noopener">View source</a>
   </div>
@@ -492,24 +521,30 @@
 <main>
   <div class="wrap">
     <section class="hero" style="border-bottom:none; padding-bottom:0;">
-      <div class="eyebrow"><span class="dot"></span>macOS · read-only Drive access</div>
-      <h1>Your Google Drive, copied to a disk you actually own.</h1>
+      <div class="eyebrow"><span class="dot"></span>macOS · read-only access</div>
+      <h1>Your Google Drive and Dropbox, copied to a disk you own.</h1>
       <p class="lead">
         Drive → SSD is a small desktop app for macOS that lets you browse your Google Drive
-        and pull files straight down to a local folder or external drive — no re-uploading
-        to another cloud service, no subscription, no server in between.
+        or Dropbox, or open a shared link someone sent you, and pull the files straight down
+        to a local folder or external drive. No re-uploading to another cloud service, no
+        subscription, no server in between.
       </p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="https://github.com/KyleDelRegno/DirectToDrive/releases/tag/Beta" target="_blank" rel="noopener">Download for macOS</a>
+        <a class="btn btn-primary" href="https://github.com/KyleDelRegno/DirectToDrive/releases" target="_blank" rel="noopener">Download for macOS</a>
         <a class="btn btn-ghost" href="#how">See how it works</a>
       </div>
 
       <div class="transfer">
         <div class="endpoint">
-          <div class="icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#7e9bc4" stroke-width="1.6"><path d="M12 3l8 6-3.2 9H7.2L4 9z"/></svg>
+          <div class="icons">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#7e9bc4" stroke-width="1.6"><path d="M12 3l8 6-3.2 9H7.2L4 9z"/></svg>
+            </div>
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#7e9bc4" stroke-width="1.6" stroke-linejoin="round"><path d="M7.5 4l4.5 3-4.5 3L3 7zM16.5 4L21 7l-4.5 3L12 7zM7.5 10l4.5 3-4.5 3L3 13zM16.5 10l4.5 3-4.5 3-4.5-3zM7.5 17.5L12 14.5l4.5 3L12 20.5z"/></svg>
+            </div>
           </div>
-          GOOGLE DRIVE
+          DRIVE · DROPBOX · LINKS
         </div>
         <div class="track"><div class="dot"></div></div>
         <div class="endpoint">
@@ -531,6 +566,11 @@
 
       <div class="mockup">
         <div class="mockup-bar"><span></span><span></span><span></span></div>
+        <div class="mockup-tabs">
+          <div class="tab active">Google Drive</div>
+          <div class="tab">Dropbox</div>
+          <div class="tab">Paste a link</div>
+        </div>
         <div class="mockup-body">
           <div class="mockup-side">
             <div class="mockup-status"><span class="dot"></span>Not signed in</div>
@@ -545,23 +585,44 @@
         <div class="step">
           <div class="n mono">01</div>
           <div>
-            <h4>Sign in with your Google account</h4>
-            <p>A standard Google sign-in window opens. The app only ever asks for read-only access to your Drive — it can list and download files, nothing else.</p>
+            <h4>Choose where to pull from</h4>
+            <p>Sign in to Google Drive or Dropbox with the usual sign-in window, or paste a shared link from either service. The app only ever asks for read-only access: it can list and download files, nothing else.</p>
           </div>
         </div>
         <div class="step">
           <div class="n mono">02</div>
           <div>
             <h4>Pick a destination folder</h4>
-            <p>Choose anywhere on your machine — an external SSD, a Desktop folder, wherever you want the copy to live.</p>
+            <p>Choose anywhere on your machine: an external SSD, a Desktop folder, wherever you want the copy to live.</p>
           </div>
         </div>
         <div class="step">
           <div class="n mono">03</div>
           <div>
             <h4>Select files and download</h4>
-            <p>Browse your Drive in the app, select what you need, and download it directly. Files go straight from Google's servers to your disk.</p>
+            <p>Browse in the app, select what you need, and download it directly. Files go straight from Google's or Dropbox's servers to your disk.</p>
           </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section id="sources">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2>Sign in, or paste a link</h2>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3><span class="swatch"></span>Browse your own account</h3>
+          <p>Sign in with Google or Dropbox and browse your whole Drive or Dropbox, folder by folder, just as you would on the web.</p>
+          <p>You can sign in to both and switch between them with the tabs.</p>
+        </div>
+        <div class="card">
+          <h3><span class="swatch"></span>Open a shared link</h3>
+          <p>Paste a Google Drive or Dropbox share link to browse and download what was shared with you, even if it isn't in your own account. Password-protected Dropbox links ask for the password.</p>
+          <p>The app reads the link through your own sign-in, so you'll be signed in to that service first. Links to very large or popular folders can hit the service's traffic limits. If a link is temporarily unavailable, try again later.</p>
         </div>
       </div>
     </section>
@@ -570,21 +631,21 @@
   <div class="wrap">
     <section>
       <div class="section-head">
-        <span class="section-num">02</span>
+        <span class="section-num">03</span>
         <h2>Why it's built this way</h2>
       </div>
       <div class="grid">
         <div class="card">
           <h3><span class="swatch"></span>Read-only, always</h3>
-          <p>The app requests the Drive read-only scope. It can see and download your files — it can never edit, delete, or upload anything back to your Drive.</p>
+          <p>The app requests read-only access from both Google and Dropbox. It can see and download your files. It can never edit, delete, or upload anything back to your accounts.</p>
         </div>
         <div class="card">
           <h3><span class="swatch"></span>Nothing leaves your machine</h3>
-          <p>There's no backend server. Files travel directly from Google's API to your local disk. Drive → SSD doesn't have a server to send your data to.</p>
+          <p>There's no backend server. Files travel directly from Google's or Dropbox's API to your local disk. Drive → SSD doesn't have a server to send your data to.</p>
         </div>
         <div class="card">
           <h3><span class="swatch"></span>Your sign-in stays local</h3>
-          <p>After you sign in, your access token is stored in your user Library folder on your own Mac — not synced anywhere, not visible to anyone but you.</p>
+          <p>After you sign in, your access token is stored in your user Library folder on your own Mac, separately for each service. It isn't synced anywhere or visible to anyone but you.</p>
         </div>
         <div class="card">
           <h3><span class="swatch"></span>Open source</h3>
@@ -595,7 +656,7 @@
       <div class="note" id="privacy-note">
         <strong>On unsigned builds:</strong> this app isn't notarized by Apple, so macOS will
         warn you the first time you open it. Right-click the app → Open to run it. See the
-        README on GitHub for the full walkthrough — and read the
+        README on GitHub for the full walkthrough, and read the
         <span class="privacy-pointer"><a href="privacy.html">privacy policy</a></span>
         for exactly what data the app touches and how.
       </div>
@@ -610,7 +671,7 @@
           <a href="https://github.com/KyleDelRegno/DirectToDrive" target="_blank" rel="noopener">Source on GitHub</a>
           <a href="mailto:kyledelregno@gmail.com">Contact</a>
         </div>
-        <div class="footer-note">Drive → SSD is an independent, personal project — not affiliated with Google.</div>
+        <div class="footer-note">Drive → SSD is an independent, personal project — not affiliated with Google or Dropbox.</div>
       </div>
     </footer>
   </div>

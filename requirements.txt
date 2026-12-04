@@ -4,3 +4,4 @@ google-auth-oauthlib
 gdown
 requests
 Pillow
+pyinstaller

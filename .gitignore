@@ -12,6 +12,7 @@ venv/
 build/
 dist/
 *.spec
+!DriveToSSD.spec
 
 # Local OAuth state and credentials
 token.json

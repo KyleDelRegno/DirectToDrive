@@ -67,6 +67,20 @@ Files go straight from Google's servers to your disk.
 
 Grab the latest build from the [Releases](../../releases) page.
 
+## Build from source
+
+On macOS, install the dependencies and build the app bundle with PyInstaller:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+# Add your OAuth client configuration as credentials.json in the project root.
+pyinstaller DriveToSSD.spec
+```
+
+The generated app bundle is written to `dist/DriveToSSD.app`.
+
 > **On unsigned builds:** this app isn't notarized by Apple, so macOS will
 > warn you the first time you open it ("Apple cannot check it for malicious
 > software"). Right-click the app → **Open** → confirm in the dialog to run
