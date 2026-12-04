@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: DirectToDrive",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/App.py",
+            "console": "integratedTerminal"
+        }
+    ]
+}

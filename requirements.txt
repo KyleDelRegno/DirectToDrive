@@ -1,0 +1,6 @@
+customtkinter
+google-api-python-client
+google-auth-oauthlib
+gdown
+requests
+Pillow

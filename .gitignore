@@ -13,7 +13,7 @@ build/
 dist/
 *.spec
 
-# Local Google OAuth state
+# Local OAuth state and credentials
 token.json
 credentials.json
 
